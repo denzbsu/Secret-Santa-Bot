@@ -5,7 +5,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 from keyboards import main_keyboard
-from text import MAIN_MENU_TEXT
+from texts import MAIN_MENU_TEXT
 
 
 router = Router()
@@ -35,7 +35,3 @@ async def countdown_handler(message: Message):
         await message.answer(str(i))
         await asyncio.sleep(1)
     await message.answer("Done!")
-
-@router.message(F.text)
-async def echo_handler(message: Message):
-    await message.answer(message.text)
