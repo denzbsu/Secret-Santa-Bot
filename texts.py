@@ -3,7 +3,7 @@ MAIN_MENU_TEXT = (
     "Выбери действие:"
 )
 
-def game_to_text(game: dict):
+def game_to_text(game: dict) -> str:
     return (
         f"Игра \"{game["title"]}\"\n"
         f"ID: {game["id"]}\n"

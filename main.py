@@ -3,7 +3,7 @@ import os
 import logging
 
 from handlers import commands, menu
-
+from database import init_db
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
 
@@ -17,6 +17,8 @@ dp = Dispatcher()
 
 
 async def main():
+    await init_db()
+
     dp.include_routers(commands.router, menu.router)
 
     await dp.start_polling(bot)
