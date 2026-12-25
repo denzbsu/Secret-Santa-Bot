@@ -2,7 +2,7 @@ import asyncio
 import os
 import logging
 
-from handlers import commands, menu
+from handlers import commands, menu, create_game
 from database import init_db
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
@@ -19,7 +19,7 @@ dp = Dispatcher()
 async def main():
     await init_db()
 
-    dp.include_routers(commands.router, menu.router)
+    dp.include_routers(commands.router, menu.router, create_game.router)
 
     await dp.start_polling(bot)
 

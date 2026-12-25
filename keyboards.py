@@ -27,6 +27,29 @@ main_keyboard = InlineKeyboardMarkup(
     ]
 )
 
+owner_participates_keyboard = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [
+            InlineKeyboardButton(
+                text="✅ Да, буду участвовать",
+                callback_data="owner_participates:yes"
+            )
+        ],
+        [
+            InlineKeyboardButton(
+                text="❌ Нет, только организую",
+                callback_data="owner_participates:no"
+            )
+        ],
+        [
+            InlineKeyboardButton(
+                text="⬅️ Отмена",
+                callback_data="main_menu"
+            )
+        ]
+    ]
+)
+
 def get_back_keyboard(target: str = "main_menu") -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[

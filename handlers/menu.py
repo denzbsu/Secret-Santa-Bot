@@ -1,5 +1,6 @@
 from aiogram import Router, F
 from aiogram.types import CallbackQuery
+from aiogram.fsm.context import FSMContext
 
 from keyboards import main_keyboard, get_back_keyboard, get_games_keyboard
 from texts import MAIN_MENU_TEXT, game_to_text
@@ -9,29 +10,9 @@ from users import register_user
 
 router = Router()
 router.callback_query.filter(
-    F.message.chat_type == "private"
+    F.message.chat.type == "private"
 )
 
-@router.callback_query(F.data == "create_game")
-async def create_game_callback(callback: CallbackQuery):
-    await callback.answer()
-
-    user = callback.from_user
-    await register_user(
-        user_id=user.id,
-        nickname=user.first_name,
-        username=user.username
-    )
-
-    game = await create_game(
-        owner_id=callback.from_user.id,
-        title="Тестовая игра"
-    )
-
-    await callback.message.edit_text(
-        "Игра успешно создана!\n" + game_to_text(game),
-        reply_markup=get_back_keyboard()
-    )
 
 @router.callback_query(F.data == "my_games")
 async def my_games_callback(callback: CallbackQuery):
@@ -93,8 +74,12 @@ async def game_page_callback(callback: CallbackQuery):
 
 
 @router.callback_query(F.data == "main_menu")
-async def main_menu_callback(callback: CallbackQuery):
+async def main_menu_callback(
+    callback: CallbackQuery,
+    state: FSMContext
+):
     await callback.answer()
+    await state.clear()
     
     await callback.message.edit_text(
         MAIN_MENU_TEXT,

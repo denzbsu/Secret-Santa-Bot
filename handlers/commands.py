@@ -1,6 +1,7 @@
 from aiogram import Router, F
 from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
+from aiogram.fsm.context import FSMContext
 from users import register_user
 from keyboards import main_keyboard
 from texts import MAIN_MENU_TEXT
@@ -10,7 +11,12 @@ router = Router()
 router.message.filter(F.chat.type == "private")
 
 @router.message(CommandStart())
-async def start_handler(message: Message):
+async def start_handler(
+    message: Message,
+    state: FSMContext
+):
+    await state.clear()
+
     user = message.from_user
 
     await register_user(
